@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tip Calculator</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+    body{min-height:100vh;display:flex;justify-content:center;align-items:center;background:#2d3436;padding:20px}
+    .card{background:#fff;padding:35px;border-radius:20px;width:100%;max-width:400px;box-shadow:0 15px 35px rgba(0,0,0,0.3)}
+    h1{text-align:center;margin-bottom:25px;color:#2d3436}
+    label{display:block;margin:12px 0 6px;font-weight:500;color:#555}
+    input,select{width:100%;padding:12px;border:2px solid #eee;border-radius:10px;font-size:16px}
+    .result{margin-top:25px;background:#00b894;color:white;padding:20px;border-radius:12px;text-align:center}
+    .result p{margin:8px 0;font-size:1.1rem}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Tip Calculator</h1>
+    <label>Bill Amount ($)</label>
+    <input type="number" id="bill" placeholder="0.00" oninput="calculate()">
+    <label>Tip Percentage</label>
+    <select id="tip" onchange="calculate()">
+      <option value="10">10%</option>
+      <option value="15" selected>15%</option>
+      <option value="20">20%</option>
+      <option value="25">25%</option>
+    </select>
+    <label>Number of People</label>
+    <input type="number" id="people" value="1" min="1" oninput="calculate()">
+    <div class="result">
+      <p>Tip Amount: $<span id="tipAmount">0.00</span></p>
+      <p>Total: $<span id="total">0.00</span></p>
+      <p>Per Person: $<span id="perPerson">0.00</span></p>
+    </div>
+  </div>
+  <script>
+    function calculate(){
+      const bill = parseFloat(document.getElementById('bill').value) || 0;
+      const tipPercent = parseFloat(document.getElementById('tip').value);
+      const people = parseInt(document.getElementById('people').value) || 1;
+      const tip = bill * (tipPercent/100);
+      const total = bill + tip;
+      document.getElementById('tipAmount').innerText = tip.toFixed(2);
+      document.getElementById('total').innerText = total.toFixed(2);
+      document.getElementById('perPerson').innerText = (total/people).toFixed(2);
+    }
+  </script>
+</body>
+</html>

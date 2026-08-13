@@ -1,2 +1,5 @@
-# tip-calculator
-Tip Calculator - HTML CSS JavaScript
+# Tip Calculator
+
+Calculate tip and split bill easily.
+
+Built with HTML, CSS & JavaScript.
